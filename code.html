@@ -1,0 +1,1265 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suryanto Farm — Greenhouse Melon Hidroponik &amp; Monitoring KOMDIGI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006C49',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#00885D',
+        'on-primary-container': '#060606',
+        'secondary': '#006591',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#007FB5',
+        'on-secondary-container': '#070707',
+        'tertiary': '#A43A3A',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFFFFF',
+        'on-background': '#161C20',
+        'surface': '#FFFFFF',
+        'surface-dim': '#EDF4F1',
+        'surface-bright': '#E4EDE9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6FAF8',
+        'surface-container': '#EDF4F1',
+        'surface-container-high': '#E4EDE9',
+        'surface-container-highest': '#DCE5E1',
+        'on-surface': '#161C20',
+        'surface-variant': '#D7E6DB',
+        'on-surface-variant': '#3C4A42',
+        'outline': '#546259',
+        'outline-variant': '#C9D6CE',
+        'inverse-surface': '#2B3135',
+        'inverse-on-surface': '#ECF1F6',
+        'inverse-primary': '#4EDEA3',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop {
+      background-color: rgba(22, 28, 32, 0.55);
+    }
+    .site-ambient-bg {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(0, 108, 73, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(0, 101, 145, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 75% 78%, rgba(0, 108, 73, 0.05) 0%, transparent 45%),
+        radial-gradient(rgba(0, 108, 73, 0.065) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      background-position: 0 0, 0 0, 0 0, 0 0;
+    }
+    @keyframes ambientGlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+      50% { transform: translate3d(16px, -12px, 0) scale(1.04); opacity: 1; }
+    }
+    .ambient-orb {
+      animation: ambientGlow 14s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="site-ambient-bg text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <!-- Latar belakang efek cahaya lembut & pola titik hidroponik -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="ambient-orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/10 blur-3xl"></div>
+    <div class="ambient-orb absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-secondary/10 blur-3xl" style="animation-delay: -5s;"></div>
+    <div class="ambient-orb absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-3xl" style="animation-delay: -9s;"></div>
+  </div>
+  <div class="relative z-10 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- =====================================================================
+         NAVIGASI UTAMA
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#beranda" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <span class="w-9 h-9 rounded-md bg-primary/15 border border-primary/40 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none" data-design-text-token="title-md">Suryanto Farm</span>
+            <span class="font-label text-label-sm text-secondary leading-tight" data-design-text-token="label-sm">Hidroponik &amp; KOMDIGI</span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Navigasi utama">
+          <a href="#keunggulan" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Keunggulan</a>
+          <a href="#spesifikasi" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Spesifikasi</a>
+          <a href="#galeri" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Galeri Foto</a>
+          <a href="#lokasi" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Lokasi</a>
+          <a href="#kontak" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Pesan &amp; Kunjungan</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- [NOMOR WHATSAPP SURYANTO] Ganti 6285643686599 jika nomor berubah -->
+          <a href="https://wa.me/6285643686599?text=Halo%20Pak%20Suryanto%2C%20saya%20ingin%20bertanya%20tentang%20melon%20hidroponik%20Suryanto%20Farm." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">WhatsApp</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <nav id="mobile-nav" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low px-page-margin py-4 flex flex-col gap-gutter-sm" aria-label="Navigasi mobile">
+        <a href="#keunggulan" class="py-2 font-label text-label-lg text-on-surface hover:text-primary" data-design-text-token="label-lg">Keunggulan Greenhouse</a>
+        <a href="#spesifikasi" class="py-2 font-label text-label-lg text-on-surface hover:text-primary" data-design-text-token="label-lg">Detail Melon &amp; Spesifikasi</a>
+        <a href="#galeri" class="py-2 font-label text-label-lg text-on-surface hover:text-primary" data-design-text-token="label-lg">Galeri Foto &amp; Catatan</a>
+        <a href="#lokasi" class="py-2 font-label text-label-lg text-on-surface hover:text-primary" data-design-text-token="label-lg">Lokasi &amp; Google Maps</a>
+        <a href="#kontak" class="py-2 font-label text-label-lg text-on-surface hover:text-primary" data-design-text-token="label-lg">Pesan &amp; Kunjungan</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- ===================================================================
+           1. HERO SECTION (SIMPEL & BERDAMPAK)
+           =================================================================== -->
+      <section id="beranda" class="max-w-7xl mx-auto px-page-margin pt-10 pb-14 md:pt-16 md:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Kolom Kiri: Copy & CTA -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-surface-container text-secondary border border-outline-variant font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">water_drop</span>
+                <span data-design-text-token="label-sm">Terintegrasi Monitoring Air KOMDIGI</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-surface-container text-primary border border-outline-variant font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm">Sleman, Yogyakarta</span>
+              </span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Melon Hidroponik Greenhouse, Terpantau Presisi Setiap Hari.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Di <strong class="text-on-surface font-semibold">Suryanto Farm</strong>, setiap tanaman melon dirawat dalam greenhouse tertutup berbasis sistem tanam air dengan pemantauan level air real-time dari <strong class="text-secondary font-semibold">KOMDIGI</strong>—menghasilkan buah manis konsisten, bersih, dan siap panen berkualitas.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <!-- [NOMOR WHATSAPP SURYANTO] -->
+              <a href="https://wa.me/6285643686599?text=Halo%20Pak%20Suryanto%2C%20saya%20tertarik%20pesan%20melon%20atau%20berkunjung%20ke%20Suryanto%20Farm." target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Hubungi via WhatsApp</span>
+              </a>
+
+              <a href="#galeri" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+                <span data-design-text-token="label-lg">Lihat Galeri Foto</span>
+              </a>
+            </div>
+
+            <!-- Ringkasan 3 Indikator Ringkas -->
+            <div class="grid grid-cols-3 gap-gutter-md pt-4 border-t border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">100%</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Greenhouse Tertutup</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-title-lg text-secondary tabular-nums" data-design-text-token="title-lg">24/7</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pantau Air KOMDIGI</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">Seleksi</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Panen Langsung Kebun</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Foto Utama Greenhouse + Telemetry Card -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant">
+              <!-- [SLOT FOTO UTAMA SURYANTO] -->
+              <img src="images/image_1.png" alt="Interior asli greenhouse melon hidroponik Suryanto Farm dengan jalur pipa tanam" class="w-full aspect-[16/10] object-cover">
+              <div class="p-5 bg-surface-container-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-10 h-10 rounded-md bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sensors</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Status Tandon KOMDIGI</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sirkulasi nutrisi &amp; level air stabil</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">LEVEL: OPTIMAL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           2. KEUNGGULAN GREENHOUSE & TEKNOLOGI AIR KOMDIGI
+           =================================================================== -->
+      <section id="keunggulan" class="bg-surface-container-lowest border-y border-outline-variant py-14 md:py-20">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Standar Budidaya Suryanto Farm</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Kualitas Buah Dimulai dari Lingkungan &amp; Air yang Terukur
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Empat pilar utama yang menjaga setiap buah melon tumbuh sehat, manis merata, dan bebas dari gangguan cuaca luar.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Kartu 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield</span>
+              </span>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Greenhouse Terkontrol</h3>
+                <p class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Proteksi Iklim &amp; Hama</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Melindungi tanaman dari cuaca ekstrem, curah hujan berlebih, dan serangan hama sehingga pertumbuhan tetap konsisten.
+              </p>
+            </article>
+
+            <!-- Kartu 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">science</span>
+              </span>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sistem Hidroponik Presisi</h3>
+                <p class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Nutrisi Sistem Tanam Air</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Penyerapan nutrisi langsung melalui jalur air terukur untuk menghasilkan rasa manis optimal dan tekstur daging buah renyah.
+              </p>
+            </article>
+
+            <!-- Kartu 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+              </span>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Monitoring Level Air KOMDIGI</h3>
+                <p class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Sensor Ketinggian Real-Time</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Pemantauan ketinggian dan kondisi air tandon secara terukur dengan perangkat KOMDIGI agar suplai ke tanaman selalu stabil.
+              </p>
+            </article>
+
+            <!-- Kartu 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-surface-container-low border border-outline-variant p-6 flex flex-col gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">workspace_premium</span>
+              </span>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Kualitas Panen Terjaga</h3>
+                <p class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Seleksi Langsung Suryanto</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Setiap buah melewati seleksi kematangan dan net kulit yang ketat sebelum dikirim ke pelanggan atau dipetik saat kunjungan.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           2B. DETAIL BUAH MELON & SPESIFIKASI HIDROPONIK
+           =================================================================== -->
+      <section id="spesifikasi" class="bg-surface-container-low border-b border-outline-variant py-14 md:py-20">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Detail Panen &amp; Parameter Teknis</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Detail Buah Melon &amp; Spesifikasi Hidroponik
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Standar mutu buah yang kami panen serta parameter sistem tanam air yang dipantau berkala untuk menjaga rasa manis dan kerenyahan daging buah.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <!-- Kartu Kiri: Detail Buah Melon -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-11 h-11 rounded-md bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">nutrition</span>
+                    </span>
+                    <div class="flex flex-col">
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Karakteristik Buah Melon</h3>
+                      <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Seleksi Mutu Langsung Kebun</span>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">13–15 °BRIX</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Varietas Budidaya</span>
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Melon Netted Premium</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Kulit berjaring tebal &amp; rapi</span>
+                  </div>
+                  <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Bobot Ideal Panen</span>
+                    <span class="font-mono text-title-md text-primary tabular-nums" data-design-text-token="title-md">1,5 – 2,2 kg</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ukuran seragam per buah</span>
+                  </div>
+                  <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tekstur &amp; Rasa</span>
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Renyah, Juicy &amp; Harum</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Manis merata hingga dekat kulit</span>
+                  </div>
+                  <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Usia Panen</span>
+                    <span class="font-mono text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">65 – 70 HST</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Dipetik matang optimal di pohon</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tumbuh bersih tanpa kontak tanah langsung</span>
+                <a href="#kontak" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                  <span data-design-text-token="label-lg">Pesan Buah</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Kartu Kanan: Spesifikasi Sistem Hidroponik & KOMDIGI -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-11 h-11 rounded-md bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary">
+                      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+                    </span>
+                    <div class="flex flex-col">
+                      <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Spesifikasi Hidroponik &amp; KOMDIGI</h3>
+                      <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Kontrol Nutrisi &amp; Level Air</span>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-secondary/15 text-secondary border border-secondary/30 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">SISTEM TANAM AIR</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Metode Sirkulasi</span>
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">NFT / DFT Tertutup</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Aliran nutrisi stabil ke akar</span>
+                  </div>
+                  <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kepekatan Nutrisi (PPM)</span>
+                    <span class="font-mono text-title-md text-secondary tabular-nums" data-design-text-token="title-md">1.200 – 1.800</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Terukur sesuai fase pembuahan</span>
+                  </div>
+                  <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target pH Larutan</span>
+                    <span class="font-mono text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">5,8 – 6,5 pH</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Penyerapan hara tetap maksimal</span>
+                  </div>
+                  <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pemantauan Tandon</span>
+                    <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Perangkat KOMDIGI 24/7</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pantau ketinggian air real-time</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Media tanam rockwool steril &amp; instalasi food-grade</span>
+                <a href="#lokasi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:underline">
+                  <span data-design-text-token="label-lg">Lihat Lokasi Kebun</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. GALERI FOTO GREENHOUSE & PANEN (DENGAN KETERANGAN SURYANTO)
+           [SLOT FOTO SURYANTO] Ganti atribut src pada <img> di bawah dengan foto asli Suryanto
+           =================================================================== -->
+      <section id="galeri" class="max-w-7xl mx-auto px-page-margin py-14 md:py-20 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Dokumentasi Kebun &amp; Catatan Lapangan</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Galeri Greenhouse, Sensor KOMDIGI &amp; Hasil Panen
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Klik foto mana saja untuk melihat ukuran penuh beserta keterangan perawatan langsung dari Suryanto.
+            </p>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter kategori galeri">
+            <button type="button" data-filter="all" aria-pressed="true" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Semua</span>
+            </button>
+            <button type="button" data-filter="greenhouse" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:text-on-surface">
+              <span data-design-text-token="label-lg">Greenhouse &amp; Hidroponik</span>
+            </button>
+            <button type="button" data-filter="komdigi" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:text-on-surface">
+              <span data-design-text-token="label-lg">Monitoring KOMDIGI</span>
+            </button>
+            <button type="button" data-filter="panen" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:text-on-surface">
+              <span data-design-text-token="label-lg">Panen &amp; Catatan Suryanto</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Galeri -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- [SLOT FOTO SURYANTO #1 - FOTO ASLI] -->
+          <article role="button" tabindex="0" data-category="greenhouse" data-title="Interior Greenhouse &amp; Jalur Pipa Hidroponik" data-category-label="Greenhouse &amp; Hidroponik" data-image="../../images/real_greenhouse_interior.jpg" data-note="Catatan Suryanto: Lorong utama greenhouse dengan dua baris pipa hidroponik putih yang bersih, dilengkapi jalur distribusi air terukur untuk menjaga pertumbuhan tanaman melon." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="gallery-card h-full rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <img src="images/image_1.png" alt="Interior asli greenhouse melon hidroponik Suryanto Farm" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5 flex-1 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Greenhouse &amp; Hidroponik</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Interior Greenhouse &amp; Jalur Pipa</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Lorong tanam bersih dengan jalur pipa hidroponik dan instalasi sirkulasi air nutrisi yang tertata rapi.
+              </p>
+            </div>
+          </article>
+
+          <!-- [SLOT FOTO SURYANTO #2 - FOTO ASLI PKL & KOMDIGI] -->
+          <article role="button" tabindex="0" data-category="komdigi" data-title="Kegiatan PKL &amp; Perawatan Tandon KOMDIGI" data-category-label="Monitoring KOMDIGI" data-image="../../uploads/whatsapp-image-2026-12-21-at-18-04-43-1034ed.jpg" data-note="Catatan Suryanto: Siswa PKL ikut terlibat langsung merawat kebersihan tandon air serta mengecek instalasi pompa dan panel kontrol monitoring level air KOMDIGI." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="gallery-card h-full rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <img src="images/image_2.png" alt="Kegiatan PKL perawatan tandon air di samping panel monitoring KOMDIGI Suryanto Farm" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5 flex-1 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Monitoring KOMDIGI</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PKL &amp; Perawatan Tandon KOMDIGI</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Dokumentasi kegiatan PKL saat membersihkan tandon nutrisi dan pengecekan panel kontrol KOMDIGI.
+              </p>
+            </div>
+          </article>
+
+          <!-- [SLOT FOTO SURYANTO #3 - FOTO ASLI] -->
+          <article role="button" tabindex="0" data-category="panen" data-title="Buah Melon Golden di Pohon Greenhouse" data-category-label="Panen &amp; Catatan Suryanto" data-image="../../images/real_melon_vine.jpg" data-note="Catatan Suryanto: Buah melon kuning matang optimal langsung di jalur pipa hidroponik. Pengecekan fisik buah dilakukan rutin sebelum masuk masa petik." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="gallery-card h-full rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <img src="images/image_3.png" alt="Buah melon golden matang di pohon dalam greenhouse Suryanto Farm" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5 flex-1 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Panen &amp; Catatan Suryanto</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Buah Melon di Pohon</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Pemantauan langsung kematangan buah di jalur tanam hidroponik sebelum dipetik.
+              </p>
+            </div>
+          </article>
+
+          <!-- [SLOT FOTO SURYANTO #4 - FOTO ASLI] -->
+          <article role="button" tabindex="0" data-category="panen" data-title="Panen Raya Melon Golden Inthanon" data-category-label="Panen &amp; Catatan Suryanto" data-image="../../images/real_harvest_crates.jpg" data-note="Catatan Suryanto: Hasil panen Melon Golden Inthanon yang sudah diseleksi, diberi pita penanda mutu, dan disusun rapi di keranjang panen siap kirim." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="gallery-card h-full rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <img src="images/image_4.png" alt="Keranjang panen melon Golden Inthanon hasil kebun Suryanto Farm" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5 flex-1 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Panen &amp; Catatan Suryanto</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Panen Melon Golden Inthanon</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Seleksi buah siap kirim di keranjang panen dengan net merata dan tangkai segar.
+              </p>
+            </div>
+          </article>
+
+          <!-- [SLOT FOTO SURYANTO #5 - FOTO ASLI] -->
+          <article role="button" tabindex="0" data-category="greenhouse" data-title="Fase Pertumbuhan Vegetatif di Pipa Hidroponik" data-category-label="Greenhouse &amp; Hidroponik" data-image="../../images/real_hydroponic_pipes.jpg" data-note="Catatan Suryanto: Tanaman melon muda dirambatkan pada tali ajir vertikal di atas pipa hidroponik agar sirkulasi udara dan pencahayaan daun merata." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="gallery-card h-full rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <img src="images/image_5.png" alt="Pertumbuhan tanaman melon di pipa hidroponik Suryanto Farm" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5 flex-1 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Greenhouse &amp; Hidroponik</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Fase Vegetatif Hidroponik</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Perawatan rambatan tanaman muda di jalur pipa PVC dengan suplai nutrisi terkontrol.
+              </p>
+            </div>
+          </article>
+
+          <!-- [SLOT FOTO SURYANTO #6] -->
+          <article role="button" tabindex="0" data-category="panen" data-title="Tekstur Daging Buah &amp; Kemanisan Terjaga" data-category-label="Panen &amp; Catatan Suryanto" data-image="../../images/gallery_melon_cut.jpg" data-note="Catatan Suryanto: Melon dipanen tepat waktu saat tingkat kemanisan puncak tercapai, menghasilkan daging buah tebal, berair, dan aroma segar khas melon greenhouse." data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="gallery-card h-full rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <img src="images/image_6.png" alt="Potongan buah melon hidroponik segar hasil panen Suryanto Farm" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5 flex-1 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Panen &amp; Catatan Suryanto</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Kualitas Daging Buah</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Rasa manis konsisten dan tekstur renyah berkat suplai nutrisi air yang tidak pernah terputus.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. PETA LOKASI INTERAKTIF & JADWAL KUNJUNGAN
+           [KOORDINAT LOKASI AKURAT] Diambil dari https://maps.app.goo.gl/En4n3m8E18JrjFQL9
+           =================================================================== -->
+      <section id="lokasi" class="bg-surface-container-low border-y border-outline-variant py-14 md:py-20">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Peta Lokasi Greenhouse Interaktif &amp; Jadwal Kunjungan</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Kunjungi Greenhouse Suryanto Farm
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Geser atau perbesar peta, pilih titik awal rute menuju greenhouse, atau buka langsung di Google Maps.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <!-- Info Alamat, Koordinat & Jadwal Kunjungan -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-lg">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Alamat Lengkap</h3>
+                    <!-- [ALAMAT LENGKAP SURYANTO FARM] Sesuaikan jika ada detail tambahan -->
+                    <p class="font-body text-body-md text-on-surface-variant leading-relaxed text-balance" data-design-text-token="body-md">
+                      Suryanto Farm (Murten Farm), 79W4+5GH, Pisangan, Tridadi, Kec. Sleman, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55511
+                    </p>
+                  </header>
+
+                  <div class="p-4 rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Koordinat GPS Akurat (Lat, Long)</span>
+                      <!-- [KOORDINAT LOKASI AKURAT] -->
+                      <span id="coords-text" class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">-7.7041919, 110.3566582</span>
+                    </div>
+                    <button id="copy-coords-btn" type="button" aria-label="Salin koordinat GPS" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                      <span id="copy-coords-label" data-design-text-token="label-sm">Salin</span>
+                    </button>
+                  </div>
+
+                  <!-- Jadwal Kunjungan Interaktif -->
+                  <div class="flex flex-col gap-gutter-md pt-2 border-t border-outline-variant">
+                    <div class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">calendar_month</span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Jadwal Kunjungan Greenhouse</span>
+                        <!-- [JADWAL KUNJUNGAN] -->
+                        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Senin – Minggu, 09.00 – 17.00 WIB</span>
+                        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Buka setiap hari (konfirmasi kunjungan via WhatsApp)</span>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <button type="button" data-visit-slot="Sesi Pagi (09.00 - 12.00 WIB)" class="visit-slot-btn text-left p-3 rounded-md bg-surface-container border border-outline-variant hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                        <span class="block font-label text-label-sm text-primary" data-design-text-token="label-sm">Sesi Pagi</span>
+                        <span class="block font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">09.00 – 12.00 WIB</span>
+                      </button>
+                      <button type="button" data-visit-slot="Sesi Sore (13.30 - 17.00 WIB)" class="visit-slot-btn text-left p-3 rounded-md bg-surface-container border border-outline-variant hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                        <span class="block font-label text-label-sm text-secondary" data-design-text-token="label-sm">Sesi Sore</span>
+                        <span class="block font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">13.30 – 17.00 WIB</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="flex flex-wrap items-center gap-gutter-sm pt-2">
+                  <a href="https://maps.app.goo.gl/En4n3m8E18JrjFQL9" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change hover:bg-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+                    <span data-design-text-token="label-lg">Buka di Google Maps</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+
+            <!-- Peta Lokasi Greenhouse Interaktif (Gaya Google Maps) -->
+            <div class="lg:col-span-7 flex flex-col">
+              <div class="relative h-full min-h-[460px] rounded-lg overflow-hidden bg-surface-container-low border border-outline-variant flex flex-col">
+                <!-- Kanvas Peta Vektor Gaya Google Maps -->
+                <div id="interactive-map-viewport" class="relative flex-1 w-full min-h-[390px] overflow-hidden cursor-grab active:cursor-grabbing select-none">
+                  <div id="interactive-map-canvas" class="absolute inset-0 transition-transform duration-surface-enter ease-surface-enter origin-center">
+                    <!-- Lapisan Peta Jalan (Gaya Google Maps) -->
+                    <svg id="map-svg-street" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" class="w-full h-full" aria-hidden="true">
+                      <!-- Base daratan Google Maps -->
+                      <rect width="800" height="480" fill="#EBEAE6"></rect>
+
+                      <!-- Area Hijau / Persawahan & Taman -->
+                      <path d="M 0 0 L 210 0 L 185 130 L 0 140 Z" fill="#CFE9C8"></path>
+                      <rect x="470" y="30" width="210" height="115" rx="6" fill="#CFE9C8"></rect>
+                      <rect x="520" y="210" width="245" height="130" rx="8" fill="#D5ECCE"></rect>
+                      <rect x="35" y="275" width="145" height="110" rx="6" fill="#CFE9C8"></rect>
+                      <rect x="305" y="365" width="165" height="95" rx="6" fill="#D5ECCE"></rect>
+
+                      <!-- Sungai / Saluran Irigasi -->
+                      <path d="M 650 0 C 640 120, 680 220, 655 340 C 640 400, 665 445, 680 480" stroke="#9CCDFB" stroke-width="14" fill="none" stroke-linecap="round"></path>
+
+                      <!-- Jejak Bangunan / Blok Permukiman -->
+                      <g fill="#DFDDD8">
+                        <rect x="245" y="45" width="42" height="28" rx="2"></rect>
+                        <rect x="298" y="48" width="54" height="24" rx="2"></rect>
+                        <rect x="365" y="40" width="38" height="32" rx="2"></rect>
+                        <rect x="250" y="92" width="60" height="26" rx="2"></rect>
+                        <rect x="325" y="95" width="45" height="24" rx="2"></rect>
+                        <rect x="240" y="195" width="50" height="30" rx="2"></rect>
+                        <rect x="305" y="200" width="44" height="26" rx="2"></rect>
+                        <rect x="415" y="198" width="52" height="30" rx="2"></rect>
+                        <rect x="410" y="242" width="58" height="28" rx="2"></rect>
+                        <rect x="245" y="290" width="55" height="28" rx="2"></rect>
+                        <rect x="315" y="285" width="48" height="32" rx="2"></rect>
+                        <rect x="530" y="370" width="64" height="34" rx="2"></rect>
+                        <rect x="610" y="375" width="48" height="28" rx="2"></rect>
+                        <!-- Atap Greenhouse Suryanto Farm -->
+                        <rect x="372" y="216" width="26" height="16" rx="2" fill="#C7DEC9" stroke="#8FB893" stroke-width="1"></rect>
+                        <rect x="402" y="216" width="26" height="16" rx="2" fill="#C7DEC9" stroke="#8FB893" stroke-width="1"></rect>
+                      </g>
+
+                      <!-- Jalan Lokal (Putih dengan outline abu-abu tipis) -->
+                      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 0 158 L 800 158" stroke="#D2D0CA" stroke-width="13"></path>
+                        <path d="M 0 158 L 800 158" stroke="#FFFFFF" stroke-width="10"></path>
+
+                        <path d="M 0 342 L 800 342" stroke="#D2D0CA" stroke-width="12"></path>
+                        <path d="M 0 342 L 800 342" stroke="#FFFFFF" stroke-width="9"></path>
+
+                        <path d="M 485 0 L 485 480" stroke="#D2D0CA" stroke-width="12"></path>
+                        <path d="M 485 0 L 485 480" stroke="#FFFFFF" stroke-width="9"></path>
+
+                        <path d="M 355 158 L 355 342" stroke="#D2D0CA" stroke-width="10"></path>
+                        <path d="M 355 158 L 355 342" stroke="#FFFFFF" stroke-width="7"></path>
+
+                        <path d="M 355 248 L 485 248" stroke="#D2D0CA" stroke-width="9"></path>
+                        <path d="M 355 248 L 485 248" stroke="#FFFFFF" stroke-width="6"></path>
+                      </g>
+
+                      <!-- Jalan Arteri / Utama (Kuning Khas Google Maps) -->
+                      <g fill="none" stroke-linecap="round">
+                        <path d="M 205 0 L 185 480" stroke="#E5A835" stroke-width="18"></path>
+                        <path d="M 205 0 L 185 480" stroke="#FCD668" stroke-width="14"></path>
+
+                        <path d="M 0 422 L 800 412" stroke="#E5A835" stroke-width="15"></path>
+                        <path d="M 0 422 L 800 412" stroke="#FCD668" stroke-width="11"></path>
+                      </g>
+
+                      <!-- Label Jalan & Wilayah Khas Google Maps -->
+                      <text x="195" y="258" fill="#5F6368" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" transform="rotate(-88 195 258)" text-anchor="middle">Jl. Magelang (Nasional 14)</text>
+                      <text x="340" y="152" fill="#5F6368" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Jl. Pisangan – Tridadi</text>
+                      <text x="585" y="336" fill="#5F6368" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Jl. Parasamya</text>
+                      <text x="570" y="408" fill="#5F6368" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Jl. Dr. Radjimin</text>
+                      <text x="108" y="88" fill="#3C4043" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Tridadi</text>
+                      <text x="585" y="95" fill="#3C4043" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Pisangan</text>
+
+                      <!-- Titik POI Sekitar -->
+                      <g>
+                        <circle cx="515" cy="342" r="5" fill="#4285F4" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                        <text x="525" y="346" fill="#3C4043" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600">Kompleks Pemkab Sleman</text>
+
+                        <circle cx="192" cy="418" r="5" fill="#188038" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                        <text x="204" y="434" fill="#3C4043" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600">Lapangan Denggung</text>
+
+                        <circle cx="198" cy="158" r="5" fill="#EA4335" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                        <text x="118" y="176" fill="#3C4043" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600">Simpang Beran</text>
+                      </g>
+                    </svg>
+
+                    <!-- Lapisan Satelit (Gaya Google Maps Satellite) -->
+                    <svg id="map-svg-satellite" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" class="w-full h-full" hidden aria-hidden="true">
+                      <rect width="800" height="480" fill="#233326"></rect>
+                      <path d="M 0 0 L 210 0 L 185 130 L 0 140 Z" fill="#1C2E1F"></path>
+                      <rect x="470" y="30" width="210" height="115" rx="4" fill="#29402B"></rect>
+                      <rect x="520" y="210" width="245" height="130" rx="4" fill="#1F3323"></rect>
+                      <rect x="35" y="275" width="145" height="110" rx="4" fill="#2A422D"></rect>
+                      <rect x="305" y="365" width="165" height="95" rx="4" fill="#1E3021"></rect>
+                      <path d="M 650 0 C 640 120, 680 220, 655 340 C 640 400, 665 445, 680 480" stroke="#1E3A4C" stroke-width="14" fill="none"></path>
+                      <!-- Atap Greenhouse Terlihat dari Atas -->
+                      <rect x="372" y="216" width="26" height="16" rx="2" fill="#DCE5E1"></rect>
+                      <rect x="402" y="216" width="26" height="16" rx="2" fill="#DCE5E1"></rect>
+                      <!-- Jalan Overlay Satelit -->
+                      <path d="M 205 0 L 185 480" stroke="#D9A74A" stroke-width="10" stroke-opacity="0.85" fill="none"></path>
+                      <path d="M 0 158 L 800 158" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.65" fill="none"></path>
+                      <path d="M 0 342 L 800 342" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.65" fill="none"></path>
+                      <path d="M 485 0 L 485 480" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.65" fill="none"></path>
+                      <path d="M 0 422 L 800 412" stroke="#D9A74A" stroke-width="9" stroke-opacity="0.85" fill="none"></path>
+                      <text x="195" y="258" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" transform="rotate(-88 195 258)" text-anchor="middle">Jl. Magelang</text>
+                      <text x="340" y="150" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Jl. Pisangan – Tridadi</text>
+                      <text x="585" y="95" fill="#DCE5E1" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Pisangan, Tridadi</text>
+                    </svg>
+
+                    <!-- Lapisan Rute Interaktif Menuju Greenhouse -->
+                    <svg id="map-route-overlay" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                      <!-- Rute 1: Simpang Beran -> Suryanto Farm -->
+                      <g id="route-beran">
+                        <path d="M 198 158 L 355 158 L 355 248 L 400 248" stroke="#1A73E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                        <path d="M 198 158 L 355 158 L 355 248 L 400 248" stroke="#8AB4F8" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round" fill="none"></path>
+                        <circle cx="198" cy="158" r="6" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2"></circle>
+                      </g>
+                      <!-- Rute 2: Pemkab Sleman -> Suryanto Farm -->
+                      <g id="route-pemkab" hidden>
+                        <path d="M 515 342 L 485 342 L 485 248 L 400 248" stroke="#1A73E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                        <path d="M 515 342 L 485 342 L 485 248 L 400 248" stroke="#8AB4F8" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round" fill="none"></path>
+                        <circle cx="515" cy="342" r="6" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2"></circle>
+                      </g>
+                      <!-- Rute 3: Lapangan Denggung -> Suryanto Farm -->
+                      <g id="route-denggung" hidden>
+                        <path d="M 192 418 L 198 158 L 355 158 L 355 248 L 400 248" stroke="#1A73E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                        <path d="M 192 418 L 198 158 L 355 158 L 355 248 L 400 248" stroke="#8AB4F8" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round" fill="none"></path>
+                        <circle cx="192" cy="418" r="6" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2"></circle>
+                      </g>
+                    </svg>
+
+                    <!-- Pin Merah Klasik Google Maps di Tengah Lokasi -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <a href="https://maps.app.goo.gl/En4n3m8E18JrjFQL9" target="_blank" rel="noopener noreferrer" class="pointer-events-auto group flex flex-col items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="Buka titik Suryanto Farm di Google Maps">
+                        <span class="px-2.5 py-1 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-headline text-label-sm shadow-sm mb-1" data-design-text-token="label-sm">
+                          Suryanto Farm
+                        </span>
+                        <svg width="34" height="44" viewBox="0 0 34 44" fill="none" aria-hidden="true">
+                          <ellipse cx="17" cy="41" rx="7" ry="2.5" fill="#161C20" fill-opacity="0.25"></ellipse>
+                          <path d="M17 1C8.716 1 2 7.716 2 16c0 10.5 15 25 15 25s15-14.5 15-25C32 7.716 25.284 1 17 1z" fill="#EA4335" stroke="#B31412" stroke-width="1.5"></path>
+                          <circle cx="17" cy="16" r="5.5" fill="#FFFFFF"></circle>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Kartu Info Mengambang Kiri Atas (Gaya Embed Google Maps) -->
+                  <div class="absolute top-3 left-3 right-3 sm:right-auto sm:w-80 rounded-md bg-surface-container-lowest border border-outline-variant p-3.5 shadow-sm flex flex-col gap-gutter-xs z-10">
+                    <div class="flex items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Suryanto Farm (Murten Farm)</span>
+                        <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">79W4+5GH, Pisangan, Tridadi, Sleman</span>
+                      </div>
+                      <a href="https://maps.app.goo.gl/En4n3m8E18JrjFQL9" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center text-secondary hover:text-secondary-container shrink-0" aria-label="Petunjuk arah Google Maps">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions</span>
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Rute</span>
+                      </a>
+                    </div>
+                    <div class="flex items-center justify-between gap-gutter-sm pt-1 border-t border-outline-variant">
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">-7.70419, 110.35666</span>
+                      <a href="https://maps.app.goo.gl/En4n3m8E18JrjFQL9" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">
+                        Lihat peta lebih besar
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Kontrol Kiri Bawah: Pengalih Mode Peta / Satelit Gaya Google Maps -->
+                  <div class="absolute bottom-3 left-3 z-10 flex items-center gap-gutter-xs bg-surface-container-lowest border border-outline-variant rounded-md p-1 shadow-sm" role="group" aria-label="Mode tampilan peta">
+                    <button type="button" data-map-type="m" aria-pressed="true" class="map-type-btn px-3 py-1.5 rounded bg-secondary text-on-secondary font-label text-label-sm transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">Peta</span>
+                    </button>
+                    <button type="button" data-map-type="k" aria-pressed="false" class="map-type-btn px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface-variant font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">Satelit</span>
+                    </button>
+                  </div>
+
+                  <!-- Kontrol Kanan Bawah: Zoom Stack + Reset Gaya Google Maps -->
+                  <div class="absolute bottom-3 right-3 z-10 flex flex-col items-end gap-gutter-sm">
+                    <button id="map-reset" type="button" aria-label="Pusatkan ke lokasi Suryanto Farm" class="w-9 h-9 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant shadow-sm flex items-center justify-center hover:bg-surface-container-high">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">my_location</span>
+                    </button>
+
+                    <div class="flex flex-col rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm overflow-hidden" role="group" aria-label="Kontrol zoom peta">
+                      <button id="map-zoom-in" type="button" aria-label="Perbesar peta" class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container-high border-b border-outline-variant">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                      </button>
+                      <span id="map-zoom-label" class="py-1 text-center font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border-b border-outline-variant tabular-nums" data-design-text-token="mono-sm">17x</span>
+                      <button id="map-zoom-out" type="button" aria-label="Perkecil peta" class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-surface-container-high">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bar Rute Akses Menuju Greenhouse -->
+                <div class="px-4 py-3 bg-surface-container-lowest border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Pilih titik awal rute ke greenhouse">
+                    <button type="button" data-route="beran" data-eta="±4 mnt • 1,4 km" aria-pressed="true" class="map-route-btn px-3 py-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">Dari Simpang Beran</span>
+                    </button>
+                    <button type="button" data-route="pemkab" data-eta="±3 mnt • 1,1 km" aria-pressed="false" class="map-route-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">Dari Pemkab Sleman</span>
+                    </button>
+                    <button type="button" data-route="denggung" data-eta="±6 mnt • 2,3 km" aria-pressed="false" class="map-route-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm hover:bg-surface-container-high transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">Dari Lap. Denggung</span>
+                    </button>
+                  </div>
+                  <span id="map-route-eta" class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">±4 mnt • 1,4 km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. KONTAK & PEMESANAN CEPAT VIA WHATSAPP
+           =================================================================== -->
+      <section id="kontak" class="max-w-7xl mx-auto px-page-margin py-14 md:py-20">
+        <div class="rounded-xl bg-surface-container-low border border-outline-variant p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Kolom Kiri: Kontak Langsung -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Pemesanan &amp; Kunjungan Cepat</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Pesan Melon atau Atur Jadwal Kunjungan
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Isi form singkat di samping untuk menyusun pesan otomatis ke WhatsApp Suryanto, atau langsung chat tanpa mengisi form.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Nomor WhatsApp Suryanto</span>
+              <!-- [NOMOR WHATSAPP SURYANTO] -->
+              <span class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">+62 856-4368-6599</span>
+              <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Respon cepat setiap hari operasional kebun</span>
+            </div>
+
+            <div>
+              <a href="https://wa.me/6285643686599?text=Halo%20Pak%20Suryanto%2C%20saya%20ingin%20chat%20langsung%20mengenai%20Suryanto%20Farm." target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-bright">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">forum</span>
+                <span data-design-text-token="label-lg">Chat WhatsApp Langsung</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Form Pemesanan WhatsApp -->
+          <div class="lg:col-span-7">
+            <form id="whatsapp-form" class="flex flex-col gap-gutter-md bg-surface-container p-6 rounded-lg border border-outline-variant">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nama Lengkap</span>
+                <input id="wa-name" type="text" required placeholder="Contoh: Andi Wijaya" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="w-full flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Keperluan</span>
+                <select id="wa-purpose" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Pesan Melon">Pesan Melon Hidroponik</option>
+                  <option value="Kunjungan Greenhouse">Kunjungan Greenhouse</option>
+                  <option value="Kerja Sama">Kerja Sama / Kemitraan</option>
+                  <option value="Info Sistem KOMDIGI">Info Sistem Monitoring KOMDIGI</option>
+                </select>
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Catatan Singkat</span>
+                <textarea id="wa-note" rows="3" placeholder="Contoh: Mau pesan 3 buah melon atau rencana berkunjung hari Sabtu pukul 10.00 WIB" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+              </label>
+
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-5 py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-lg">Kirim via WhatsApp</span>
+                </button>
+                <span id="wa-feedback" class="font-label text-label-sm text-primary" hidden data-design-text-token="label-sm">Pesan siap! Mengarahkan ke WhatsApp...</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest py-8">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Suryanto Farm</span>
+          <span class="font-body text-body-md text-outline" data-design-text-token="body-md">· Melon Hidroponik &amp; Monitoring Air KOMDIGI</span>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sleman, Daerah Istimewa Yogyakarta</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =======================================================================
+       MODAL LIGHTBOX GALERI FOTO
+       ======================================================================= -->
+  <dialog id="gallery-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-title" aria-describedby="modal-category modal-note" class="rounded-xl bg-surface-container border border-outline-variant text-on-surface p-0 max-w-2xl w-[92vw] overflow-hidden">
+    <div class="flex flex-col">
+      <div class="relative bg-surface-container-lowest">
+        <img id="modal-image" src="images/image_7.png" alt class="w-full max-h-[614px] object-cover" data-stitch-vh="max-h-[614px]===max-h-[60vh]">
+        <button id="modal-close-btn" type="button" aria-label="Tutup pratinjau foto" class="absolute top-3 right-3 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest/90 text-on-surface border border-outline-variant hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 flex flex-col gap-gutter-sm">
+        <span id="modal-category" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Kategori</span>
+        <h3 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Judul Foto</h3>
+        <p id="modal-note" class="font-body text-body-md text-on-surface-variant leading-relaxed" data-design-text-token="body-md">Keterangan dari Suryanto.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      // 1. Mobile navigation toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.setAttribute('hidden', '');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Gallery category filter
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const galleryCards = document.querySelectorAll('.gallery-card');
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const filter = chip.getAttribute('data-filter');
+          filterChips.forEach(function (btn) {
+            const active = btn === chip;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+              btn.classList.add('bg-primary', 'text-on-primary');
+            } else {
+              btn.classList.remove('bg-primary', 'text-on-primary');
+              btn.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+            }
+          });
+
+          galleryCards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // 3. Lightbox modal for gallery photos
+      const modal = document.getElementById('gallery-modal');
+      const modalImg = document.getElementById('modal-image');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTitle = document.getElementById('modal-title');
+      const modalNote = document.getElementById('modal-note');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      function openGalleryModal(card) {
+        if (!modal) return;
+        modalImg.src = card.getAttribute('data-image') || '';
+        modalImg.alt = card.getAttribute('data-title') || 'Foto Suryanto Farm';
+        modalCategory.textContent = card.getAttribute('data-category-label') || '';
+        modalTitle.textContent = card.getAttribute('data-title') || '';
+        modalNote.textContent = card.getAttribute('data-note') || '';
+        modal.showModal();
+      }
+
+      galleryCards.forEach(function (card) {
+        card.addEventListener('click', function () { openGalleryModal(card); });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openGalleryModal(card);
+          }
+        });
+      });
+
+      if (modalCloseBtn && modal) {
+        modalCloseBtn.addEventListener('click', function () { modal.close(); });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.close();
+        });
+      }
+
+      // 4. Copy GPS coordinates
+      const copyBtn = document.getElementById('copy-coords-btn');
+      const copyLabel = document.getElementById('copy-coords-label');
+      const coordsText = document.getElementById('coords-text');
+      if (copyBtn && copyLabel && coordsText) {
+        copyBtn.addEventListener('click', function () {
+          const val = coordsText.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).catch(function () {});
+          }
+          copyLabel.textContent = 'Tersalin!';
+          setTimeout(function () { copyLabel.textContent = 'Salin'; }, 2000);
+        });
+      }
+
+      // 5. WhatsApp quick order / visit form
+      // [NOMOR WHATSAPP SURYANTO] Format internasional tanpa tanda +
+      const WHATSAPP_NUMBER = '6285643686599';
+      const waForm = document.getElementById('whatsapp-form');
+      const waFeedback = document.getElementById('wa-feedback');
+      if (waForm) {
+        waForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = (document.getElementById('wa-name').value || '').trim();
+          const purpose = document.getElementById('wa-purpose').value;
+          const note = (document.getElementById('wa-note').value || '').trim();
+
+          const lines = [
+            'Halo Pak Suryanto (Suryanto Farm),',
+            'Nama: ' + (name || '-'),
+            'Keperluan: ' + purpose
+          ];
+          if (note) {
+            lines.push('Catatan: ' + note);
+          }
+          const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+          if (waFeedback) {
+            waFeedback.removeAttribute('hidden');
+          }
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      // 6. Interactive Google Maps-style greenhouse map (mode, zoom, pan & routes)
+      const mapViewport = document.getElementById('interactive-map-viewport');
+      const mapCanvas = document.getElementById('interactive-map-canvas');
+      const mapSvgStreet = document.getElementById('map-svg-street');
+      const mapSvgSatellite = document.getElementById('map-svg-satellite');
+      const mapTypeBtns = document.querySelectorAll('.map-type-btn');
+      const mapRouteBtns = document.querySelectorAll('.map-route-btn');
+      const mapRouteEta = document.getElementById('map-route-eta');
+      const zoomInBtn = document.getElementById('map-zoom-in');
+      const zoomOutBtn = document.getElementById('map-zoom-out');
+      const mapResetBtn = document.getElementById('map-reset');
+      const mapZoomLabel = document.getElementById('map-zoom-label');
+      let currentZoom = 17;
+      let currentMapType = 'm';
+      let panX = 0;
+      let panY = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
+      function updateMapFrame() {
+        if (mapSvgStreet && mapSvgSatellite) {
+          if (currentMapType === 'k') {
+            mapSvgStreet.setAttribute('hidden', '');
+            mapSvgSatellite.removeAttribute('hidden');
+          } else {
+            mapSvgSatellite.setAttribute('hidden', '');
+            mapSvgStreet.removeAttribute('hidden');
+          }
+        }
+        if (mapCanvas) {
+          const scale = Math.max(0.75, Math.min(1.6, 1 + (currentZoom - 17) * 0.12));
+          mapCanvas.style.transform = 'translate(' + panX + 'px, ' + panY + 'px) scale(' + scale.toFixed(2) + ')';
+        }
+        if (mapZoomLabel) mapZoomLabel.textContent = currentZoom + 'x';
+      }
+
+      if (mapViewport) {
+        mapViewport.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('button, a')) return;
+          isDragging = true;
+          dragStartX = e.clientX - panX;
+          dragStartY = e.clientY - panY;
+          if (mapCanvas) mapCanvas.style.transition = 'none';
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          panX = Math.max(-140, Math.min(140, e.clientX - dragStartX));
+          panY = Math.max(-110, Math.min(110, e.clientY - dragStartY));
+          updateMapFrame();
+        });
+        function stopDrag() {
+          if (!isDragging) return;
+          isDragging = false;
+          if (mapCanvas) mapCanvas.style.transition = '';
+        }
+        window.addEventListener('pointerup', stopDrag);
+        window.addEventListener('pointercancel', stopDrag);
+      }
+
+      mapTypeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentMapType = btn.getAttribute('data-map-type') || 'm';
+          mapTypeBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              b.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+              b.classList.add('bg-secondary', 'text-on-secondary');
+            } else {
+              b.classList.remove('bg-secondary', 'text-on-secondary');
+              b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+            }
+          });
+          updateMapFrame();
+        });
+      });
+
+      mapRouteBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const routeId = btn.getAttribute('data-route') || 'beran';
+          const eta = btn.getAttribute('data-eta') || '';
+          mapRouteBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              b.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+              b.classList.add('bg-secondary', 'text-on-secondary');
+            } else {
+              b.classList.remove('bg-secondary', 'text-on-secondary');
+              b.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+            }
+          });
+          ['beran', 'pemkab', 'denggung'].forEach(function (id) {
+            const g = document.getElementById('route-' + id);
+            if (g) {
+              if (id === routeId) g.removeAttribute('hidden');
+              else g.setAttribute('hidden', '');
+            }
+          });
+          if (mapRouteEta && eta) mapRouteEta.textContent = eta;
+        });
+      });
+
+      if (zoomInBtn) {
+        zoomInBtn.addEventListener('click', function () {
+          if (currentZoom < 20) { currentZoom += 1; updateMapFrame(); }
+        });
+      }
+      if (zoomOutBtn) {
+        zoomOutBtn.addEventListener('click', function () {
+          if (currentZoom > 12) { currentZoom -= 1; updateMapFrame(); }
+        });
+      }
+      if (mapResetBtn) {
+        mapResetBtn.addEventListener('click', function () {
+          currentZoom = 17;
+          panX = 0;
+          panY = 0;
+          updateMapFrame();
+        });
+      }
+
+      // 7. Interactive visit schedule slot selector -> pre-fills WhatsApp form
+      const visitSlotBtns = document.querySelectorAll('.visit-slot-btn');
+      const waPurpose = document.getElementById('wa-purpose');
+      const waNote = document.getElementById('wa-note');
+      const kontakSection = document.getElementById('kontak');
+      visitSlotBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const slot = btn.getAttribute('data-visit-slot') || '';
+          if (waPurpose) waPurpose.value = 'Kunjungan Greenhouse';
+          if (waNote) {
+            waNote.value = 'Rencana kunjungan greenhouse pada ' + slot + '.';
+          }
+          if (kontakSection) {
+            kontakSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
